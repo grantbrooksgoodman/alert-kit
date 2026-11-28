@@ -2,6 +2,8 @@
 
 A translation-aware alert presentation framework built on `UIAlertController`.
 
+This is a test.
+
 ---
 
 ## Table of Contents
