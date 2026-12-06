@@ -17,7 +17,7 @@ let package = Package(
     dependencies: [
         .package(
             url: "https://github.com/grantbrooksgoodman/translator",
-            branch: "main"
+            exact: "10.0.0"
         ),
     ],
     targets: [
