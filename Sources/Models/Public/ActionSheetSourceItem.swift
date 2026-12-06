@@ -11,10 +11,10 @@ import UIKit
 
 public extension AlertKit.ActionSheet {
     /// A value that identifies the element an action sheet's popover
-    /// anchors to on iOS 26 and later.
+    /// anchors to.
     ///
-    /// On iOS 26 and later, action sheets may be presented as popovers.
-    /// Use a source item to specify the view that the popover's arrow points to.
+    /// Action sheets may be presented as popovers. Use a source item
+    /// to specify the view that the popover's arrow points to.
     /// Pass a source item when creating an ``ActionSheet``:
     ///
     /// ```swift

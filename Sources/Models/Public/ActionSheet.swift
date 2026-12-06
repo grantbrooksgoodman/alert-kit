@@ -41,9 +41,9 @@ public extension AlertKit {
     /// the cancel button's title through the `cancelButtonTitle`
     /// parameter.
     ///
-    /// On iOS 26 and later, the action sheet may be presented as a
-    /// popover. Provide a ``SourceItem`` to specify the view that the
-    /// popover anchors to.
+    /// The action sheet may be presented as a popover. Provide a
+    /// ``SourceItem`` to specify the view that the popover anchors
+    /// to.
     ///
     /// By default, ``present(translating:)`` translates all content into
     /// the configured target language. Pass an empty array to skip
@@ -102,7 +102,7 @@ public extension AlertKit {
         ///     unless one of the provided actions uses the
         ///     ``ActionStyle/cancel`` style.
         ///   - sourceItem: The element that the action sheet's popover
-        ///     anchors to on iOS 26 and later. The default is `nil`.
+        ///     anchors to. The default is `nil`.
         public init(
             title: String? = nil,
             message: String? = nil,

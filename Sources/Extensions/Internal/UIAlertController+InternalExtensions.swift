@@ -15,14 +15,12 @@ extension UIAlertController {
     private enum ProgressViewMetrics {
         /// The distance between the progress view and the bottom edge
         /// of the alert when no cancel action is present.
-        @MainActor
-        static let bottomInset: CGFloat = UIApplication.isV26Compatible ? 34 : 26
+        static let bottomInset: CGFloat = 34
 
         /// The distance between the progress view and the bottom edge
         /// of the alert when a cancel action is present, accounting
         /// for the height of the action row.
-        @MainActor
-        static let bottomInsetWithCancelAction: CGFloat = UIApplication.isV26Compatible ? 78 : 62
+        static let bottomInsetWithCancelAction: CGFloat = 78
 
         /// The distance between the progress view and the leading and
         /// trailing edges of the alert.

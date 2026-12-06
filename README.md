@@ -38,7 +38,7 @@ The framework defines six alert types:
 | Type | Purpose |
 | --- | --- |
 | [`Alert`](Sources/Models/Public/Alert.swift) | A general-purpose alert with a title, message, and custom actions |
-| [`ActionSheet`](Sources/Models/Public/ActionSheet.swift) | A list of actions presented as a popover (iOS 26+) or from the bottom of the screen (iOS ≤ 18) |
+| [`ActionSheet`](Sources/Models/Public/ActionSheet.swift) | A list of actions that may be presented as a popover |
 | [`ConfirmationAlert`](Sources/Models/Public/ConfirmationAlert.swift) | A two-button dialog that resolves to a Boolean result |
 | [`ErrorAlert`](Sources/Models/Public/ErrorAlert.swift) | An alert that presents an error with optional reporting |
 | [`ProgressAlert`](Sources/Models/Public/ProgressAlert.swift) | An alert with a progress bar that tracks a long-running operation |
@@ -52,7 +52,7 @@ All alert types support Swift concurrency with `async`/`await` and translate the
 
 | Platform | Minimum Version |
 | --- | --- |
-| iOS | 18.0 |
+| iOS | 26.0 |
 
 ---
 
@@ -103,7 +103,7 @@ await alert.present()
 
 ### Action Sheet
 
-[`ActionSheet`](Sources/Models/Public/ActionSheet.swift) presents a list of actions as a popover (iOS 26+) or from the bottom of the screen (iOS ≤ 18). A cancel button is added automatically unless one of the provided actions uses the `cancel` style. You can customize the cancel button's title through the `cancelButtonTitle` parameter.
+[`ActionSheet`](Sources/Models/Public/ActionSheet.swift) presents a list of actions. A cancel button is added automatically unless one of the provided actions uses the `cancel` style. You can customize the cancel button's title through the `cancelButtonTitle` parameter.
 
 ```swift
 let actionSheet = AKActionSheet(
@@ -123,7 +123,7 @@ await actionSheet.present()
 
 When an `ActionSheet` is created with a `title` but no `message`, the title is displayed in the message position of the underlying `UIAlertController`. This produces a more natural visual layout for title-only action sheets, as `UIAlertController` renders messages with a smaller, lighter font that works better for short descriptive text in this context.
 
-On iOS 26 and later, the action sheet may be presented as a popover. Provide a [`SourceItem`](Sources/Models/Public/ActionSheetSourceItem.swift) to specify the view that the popover anchors to.
+The action sheet may be presented as a popover. Provide a [`SourceItem`](Sources/Models/Public/ActionSheetSourceItem.swift) to specify the view that the popover anchors to.
 
 ### Confirmation Alert
 
