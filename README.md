@@ -434,7 +434,7 @@ AlertKit.config.registerTranslationDelegate(myTranslationDelegate)
 
 The [`LoggerDelegate`](Sources/Protocols/LoggerDelegateProtocol.swift) also controls how [`ErrorAlert`](Sources/Models/Public/ErrorAlert.swift) handles reportable errors. When its `reportsErrorsAutomatically` property is `true`, the alert omits the "Send Error Report" button and instead displays the error identifier in the message body.
 
-[`TranslationDelegate`](Sources/Protocols/TranslationDelegateProtocol.swift) requires a single method, `getTranslations(_:languagePair:hud:timeout:)`, which translates the given inputs for a specified language pair and throws an error on failure. When no translation delegate is registered, AlertKit falls back to the default implementation provided by [Translator](https://github.com/grantbrooksgoodman/translator).
+[`TranslationDelegate`](Sources/Protocols/TranslationDelegateProtocol.swift) requires a single method, `getTranslations(_:languagePair:hud:timeout:)`, which translates the given inputs for a specified language pair and throws an error on failure. When no translation delegate is registered, AlertKit falls back to the default implementation provided by [Translator](https://github.com/grantbrooksgoodman/translator). The default implementation observes the configured timeout, but doesn't display a heads-up display.
 
 > **Note:** [`PresentationDelegate`](Sources/Protocols/PresentationDelegateProtocol.swift) is required for alerts to appear. The remaining delegates are optional and enable additional functionality when registered.
 
